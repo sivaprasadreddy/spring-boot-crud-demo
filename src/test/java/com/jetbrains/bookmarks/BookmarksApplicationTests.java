@@ -1,13 +1,10 @@
 package com.jetbrains.bookmarks;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class BookmarksApplicationTests {
+class BookmarksApplicationTests extends AbstractIT {
 
 	@Test
 	void contextLoads() {
 	}
-
 }

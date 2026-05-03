@@ -1,27 +1,16 @@
 package com.jetbrains.bookmarks;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.web.servlet.client.ExchangeResult;
-import org.springframework.test.web.servlet.client.RestTestClient;
 
 import java.time.Instant;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@AutoConfigureRestTestClient
-@Sql("/test-data.sql")
-class BookmarkControllerTests {
+import static org.assertj.core.api.Assertions.assertThat;
+
+class BookmarkControllerTests extends AbstractIT {
 
     record BookmarkResponse(Long id, String title, String url, Instant createdAt) {}
-
-    @Autowired
-    RestTestClient restTestClient;
 
     @Test
     void shouldGetAllBookmarks() {
